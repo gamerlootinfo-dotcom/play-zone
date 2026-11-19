@@ -273,10 +273,6 @@ export default function MafiaCardReveal({
           <span>{isHolding ? 'GÖSTƏRİLİR (BURAXIN Kİ BAĞLANSIN)' : 'BURADA DA BASIB SAXLA'}</span>
         </button>
       </div>
-          <Eye className="w-4 h-4" />
-          <span>{isHolding ? 'GÖSTƏRİLİR (BURAXIN Kİ BAĞLANSIN)' : 'BURADA DA BASIB SAXLA'}</span>
-        </button>
-      </div>
 
       {/* Növbəti düyməsi */}
       <div className="w-full max-w-sm pt-1 space-y-4">
