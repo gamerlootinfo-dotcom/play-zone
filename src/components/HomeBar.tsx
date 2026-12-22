@@ -37,11 +37,6 @@ export default function HomeBar({
           onClick={() => handleTabClick('lobby')}
           className="flex items-center gap-3 group text-left"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-cyan-400 p-0.5 shadow-lg shadow-purple-500/20 group-hover:shadow-purple-500/40 transition-all">
-            <div className="w-full h-full bg-game-dark rounded-[10px] flex items-center justify-center">
-              <Gamepad2 className="w-5 h-5 text-purple-400 group-hover:scale-110 transition-transform" />
-            </div>
-          </div>
           <div>
             <h1 className="font-extrabold text-lg tracking-wider bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
               PLAYZONE
@@ -108,11 +103,6 @@ export default function HomeBar({
           onClick={() => handleTabClick('lobby')}
           className="flex items-center gap-2"
         >
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-purple-600 to-cyan-400 p-[1.5px]">
-            <div className="w-full h-full bg-game-dark rounded-[6px] flex items-center justify-center">
-              <Gamepad2 className="w-4 h-4 text-purple-400" />
-            </div>
-          </div>
           <span className="font-extrabold text-sm tracking-wider bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">
             PLAYZONE
           </span>

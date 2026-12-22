@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "app.vercel.play_zone_2.twa",
-        "sha256_cert_fingerprints": ["A6:46:1F:B6:08:96:9C:A5:BE:76:28:7B:12:B4:16:5F:FB:63:6D:B5:F5:9D:50:35:ED:AB:4F:D4:40:A0:C7:2F"]
+        "sha256_cert_fingerprints": ["7F:46:62:B9:C3:D9:66:D6:4A:31:D4:9C:24:AE:2B:3C:B4:FF:51:92:B0:F5:59:96:7A:4D:97:93:8A:B2:77:41"]
       }
     }]
