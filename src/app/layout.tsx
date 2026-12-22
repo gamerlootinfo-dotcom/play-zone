@@ -2,9 +2,21 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'PLAYZONE | Partiya Oyunları Platforması - İmposter',
+  title: 'PLAYZONE | Partiya Oyunları Platforması',
   description: 'Dostlarınızla telefon üzərindən oynaya biləcəyiniz ən əyləncəli gizli rol və partiya oyunları platforması.',
   manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'PlayZone',
+  },
+  icons: {
+    icon: [
+      { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+  },
 };
 
 export const viewport: Viewport = {
@@ -13,6 +25,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({
@@ -22,9 +35,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="az">
-      <head>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>" />
-      </head>
       <body className="bg-game-dark text-white min-h-screen antialiased selection:bg-purple-500 selection:text-white">
         {children}
       </body>

@@ -1,16 +1,35 @@
 {
+  "id": "com.playzone.app",
   "name": "PLAYZONE - Partiya Oyunları",
   "short_name": "PlayZone",
-  "description": "Dostlarla partiya və rol oyunları platforması",
+  "description": "Dostlarla telefon üzərindən oynanan gizli rol və məclis oyunları: İmposter, Mafia, Saatlı Bomba, Doğruluq yoxsa Cəsarət və Kim Daha Çox…?",
+  "lang": "az",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0b0e14",
   "theme_color": "#0b0e14",
+  "categories": ["games", "entertainment"],
   "icons": [
     {
-      "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>",
+      "src": "/icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
