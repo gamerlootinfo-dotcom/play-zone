@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { initAdMob, showInterstitialOnGameEnd } from '@/utils/admob';
 import ParticleBackground from '@/components/ParticleBackground';
 import HomeBar from '@/components/HomeBar';
 import Lobby from '@/components/Lobby';
@@ -69,6 +70,11 @@ export default function HomePage() {
     setIsMuted(nextMute);
     sounds.setMuted(nextMute);
   };
+
+  // Native Android (Capacitor) mühitində AdMob-u başlat
+  useEffect(() => {
+    initAdMob();
+  }, []);
 
   // Naviqasiya Seçimi
   const handleSelectTab = (tab: NavigationTab) => {
@@ -140,6 +146,7 @@ export default function HomePage() {
 
   // Eyni oyunçularla yenidən Mafia başlatmaq (adları təkrar yazmadan)
   const handleRestartMafiaSamePlayers = () => {
+    showInterstitialOnGameEnd();
     const rawNames = mafiaPlayers.length > 0 ? mafiaPlayers.map((p) => p.name) : storage.getMafiaPlayers();
     const settings = storage.getMafiaSettings();
 
@@ -186,6 +193,7 @@ export default function HomePage() {
 
   // Eyni oyunçularla yenidən Imposter başlatmaq (adları təkrar yazmadan)
   const handleRestartImposterSamePlayers = () => {
+    showInterstitialOnGameEnd();
     const rawNames = players.length > 0 ? players.map((p) => p.name) : storage.getImposterPlayers();
     const settings = storage.getImposterSettings();
 

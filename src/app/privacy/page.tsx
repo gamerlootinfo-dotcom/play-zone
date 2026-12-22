@@ -40,8 +40,9 @@ export default function PrivacyPage() {
         <section className="space-y-2 text-sm leading-relaxed text-gray-300">
           <h2 className="text-base font-bold text-purple-300">3. Üçüncü tərəf xidmətləri və reklamlar</h2>
           <p>
-            Hazırda tətbiqdə istifadəçi izləmə (tracking) və ya şəxsi məlumat toplayan üçüncü tərəf
-            analitika/reklam xidməti yoxdur.
+            Android tətbiq versiyasında reklam göstərmək üçün <strong>Google AdMob</strong> xidmətindən
+            istifadə oluna bilər. Google AdMob reklamların fərdiləşdirilməsi və performansının ölçülməsi
+            üçün cihazın reklam identifikatorundan (Advertising ID) istifadə edə bilər.
           </p>
         </section>
 
