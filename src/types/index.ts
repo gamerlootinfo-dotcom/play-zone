@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 export type GameType = 'imposter' | 'spy' | 'mafia' | 'truth-dare' | 'bomb' | 'most-likely';
-=======
-export type GameType = 'imposter' | 'spy' | 'mafia' | 'truth-dare';
->>>>>>> 562bcc8f045ad110ee07bfe4c95e3ad6148778a5
 
 export type NavigationTab = 'lobby' | 'rules' | 'settings';
 

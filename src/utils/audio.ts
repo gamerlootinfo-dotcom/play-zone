@@ -165,7 +165,6 @@ class SoundManager {
     }
   }
 
-<<<<<<< HEAD
   // Bomba tik-tak səsi (təhlükə artdıqca yüksəlir)
   public playBombTick(urgency: number = 0) {
     if (this.isMuted) return;
@@ -274,8 +273,6 @@ class SoundManager {
     }
   }
 
-=======
->>>>>>> 562bcc8f045ad110ee07bfe4c95e3ad6148778a5
   // Qələbə / Təntənə fanfarı
   public playFanfare() {
     if (this.isMuted) return;
