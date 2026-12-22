@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.play_zone_2.twa",
+        "sha256_cert_fingerprints": ["A6:46:1F:B6:08:96:9C:A5:BE:76:28:7B:12:B4:16:5F:FB:63:6D:B5:F5:9D:50:35:ED:AB:4F:D4:40:A0:C7:2F"]
+      }
+    }]
