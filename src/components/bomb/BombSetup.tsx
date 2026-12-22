@@ -5,6 +5,7 @@ import { Bomb, Plus, Trash2, Users, Play, ArrowLeft, Timer, Heart } from 'lucide
 import { BOMB_CATEGORIES } from '@/data/bombTopics';
 import { sounds, triggerHaptic } from '@/utils/audio';
 import { storage } from '@/utils/storage';
+import GameHowToPlay from '@/components/GameHowToPlay';
 
 export type BombSpeedMode = 'fast' | 'random' | 'long';
 
@@ -229,6 +230,32 @@ export default function BombSetup({ onStartGame, onBackToLobby }: BombSetupProps
         <Play className="w-5 h-5 fill-current" />
         <span>Bombanı İşə Sal!</span>
       </button>
+
+      {/* Oyunun Tam İzahı */}
+      <GameHowToPlay
+        title="Saatlı Bomba Necə Oynanılır?"
+        subtitle="Sürətli reaksiya və diqqət tələb edən əyləncəli məclis oyunudur. Dəqiq partlayış vaxtı gizlidir — hər an partlaya bilər!"
+        accent="orange"
+        steps={[
+          {
+            title: 'Mövzu Açılır və Bomba İşə Düşür',
+            desc: 'Ekranda təsadüfi bir mövzu çıxır (məsələn, “Bakıdakı metro stansiyaları” və ya “Qırmızı meyvələr”). Sürətlənən tik-tak səsi ilə taymer başlayır.',
+          },
+          {
+            title: 'Cavab Ver və Telefonu Ötür',
+            desc: 'Növbəsi çatan oyunçu mövzuya uyğun təkrar olunmayan 1 söz deyir, dərhal “CAVAB DEDİM — ÖTÜR!” düyməsinə basır və telefonu yanındakına verir.',
+          },
+          {
+            title: 'Bomba Partlayanda Can Gedir',
+            desc: 'Bomba kimin əlində partlayarsa, həmin oyunçu 1 can itirir. Bütün canları bitən oyunçu oyundan çıxır.',
+          },
+          {
+            title: 'Qalib',
+            desc: 'Ən sonda canı qalan sonuncu oyunçu qalib elan olunur! Sonda “Yenidən Oyna” düyməsi ilə adları təkrar yazmadan yeni oyun başlada bilərsiniz.',
+          },
+        ]}
+        tip="Daha gərgin və sürətli oyun üçün “Sürətli (10–22s)” rejimini seçin və telefonun səsini açıq saxlayın."
+      />
     </div>
   );
 }

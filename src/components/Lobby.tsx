@@ -1,7 +1,11 @@
 'use client';
 
 import React from 'react';
+<<<<<<< HEAD
 import { Play, Users, Eye, Sparkles, Flame, ShieldAlert, Skull, Zap, Bomb, Crown } from 'lucide-react';
+=======
+import { Play, Users, Eye, Sparkles, Flame, ShieldAlert, Skull, Zap } from 'lucide-react';
+>>>>>>> 562bcc8f045ad110ee07bfe4c95e3ad6148778a5
 import { GameType } from '@/types';
 import { sounds, triggerHaptic } from '@/utils/audio';
 
@@ -111,6 +115,7 @@ export default function Lobby({ onSelectGame, onOpenRules }: LobbyProps) {
             </div>
           </div>
 
+<<<<<<< HEAD
           {/* 3. SAATLI BOMBA (Aktiv Oyun) */}
           <div
             onClick={() => handleGameClick('bomb')}
@@ -235,6 +240,9 @@ export default function Lobby({ onSelectGame, onOpenRules }: LobbyProps) {
           </div>
 
           {/* 6. SPY / Casus (Tezliklə) */}
+=======
+          {/* 2. SPY / Casus (Tezliklə) */}
+>>>>>>> 562bcc8f045ad110ee07bfe4c95e3ad6148778a5
           <div className="relative overflow-hidden rounded-2xl bg-game-card/50 border border-game-border/50 p-6 opacity-75 hover:opacity-90 transition-opacity">
             <div className="flex items-start justify-between mb-4">
               <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-600 to-blue-600 p-0.5">

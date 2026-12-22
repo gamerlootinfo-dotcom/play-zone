@@ -6,6 +6,7 @@ import { Player, Category } from '@/types';
 import { CATEGORIES, AVATAR_COLORS, AVATAR_EMOJIS, WORD_PAIRS } from '@/data/words';
 import { sounds, triggerHaptic } from '@/utils/audio';
 import { storage } from '@/utils/storage';
+import GameHowToPlay from '@/components/GameHowToPlay';
 
 interface ImposterSetupProps {
   onStartGame: (players: Player[], categoryId: string, wordPair: { civilian: string; imposter: string; category: string; icon: string }) => void;
@@ -358,6 +359,32 @@ export default function ImposterSetup({ onStartGame, onBackToLobby }: ImposterSe
           </div>
         </div>
       </div>
+
+      {/* Oyunun Tam İzahı */}
+      <GameHowToPlay
+        title="İmposter (Casus) Necə Oynanılır?"
+        subtitle="1000-dən çox söz cütlüyü ilə gizli söz və psixoloji deduksiya oyunu. Telefonu əldən-ələ ötürərək oynanılır."
+        accent="purple"
+        steps={[
+          {
+            title: 'Gizli Sözlərə Baxış',
+            desc: 'Hər oyunçu telefonu növbə ilə götürür və kartı basıb saxlayaraq (Hold-to-reveal) öz sözünü öyrənir. Barmağını çəkəndə kart dərhal gizlənir.',
+          },
+          {
+            title: 'İlk Başlayıcı və İpucu Mərhələsi',
+            desc: 'Hamı sözünü öyrəndikdən sonra ruletka ilk başlayacaq oyunçunu seçir. Hər kəs növbə ilə öz sözünü birbaşa demədən qısa ipucu və ya assosiasiya bildirir.',
+          },
+          {
+            title: 'Müzakirə və Səsvermə',
+            desc: 'Fərqli və ya şübhəli ipucu verənləri müzakirə edin və səsvermə ilə casusu təyin edin.',
+          },
+          {
+            title: 'İmposterləri Aç',
+            desc: 'Sonda “İmposterləri Aç” düyməsinə basaraq həqiqi casusları və hər iki sözü (dinc sakin və imposter sözünü) ifşa edin.',
+          },
+        ]}
+        tip="İpucu verərkən nə çox açıq (casus sözü dərhal tutmasın), nə də çox qapalı (özünüzə şübhə çəkməyin) danışın."
+      />
     </div>
   );
 }

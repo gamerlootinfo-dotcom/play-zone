@@ -10,12 +10,15 @@ import GameArena from '@/components/imposter/GameArena';
 import MafiaSetup from '@/components/mafia/MafiaSetup';
 import MafiaCardReveal from '@/components/mafia/MafiaCardReveal';
 import MafiaArena from '@/components/mafia/MafiaArena';
+<<<<<<< HEAD
 import BombSetup, { BombConfig } from '@/components/bomb/BombSetup';
 import BombArena from '@/components/bomb/BombArena';
 import TruthDareSetup, { TruthDareConfig } from '@/components/truthdare/TruthDareSetup';
 import TruthDareArena from '@/components/truthdare/TruthDareArena';
 import MostLikelySetup, { MostLikelyConfig } from '@/components/mostlikely/MostLikelySetup';
 import MostLikelyArena from '@/components/mostlikely/MostLikelyArena';
+=======
+>>>>>>> 562bcc8f045ad110ee07bfe4c95e3ad6148778a5
 import RulesModal from '@/components/RulesModal';
 import SettingsModal from '@/components/SettingsModal';
 import { GameType, NavigationTab, Player, ImposterGameState, MafiaPlayer, MafiaGameState } from '@/types';
@@ -51,6 +54,7 @@ export default function HomePage() {
   const [mafiaState, setMafiaState] = useState<MafiaGameState>('setup');
   const [mafiaPlayers, setMafiaPlayers] = useState<MafiaPlayer[]>([]);
 
+<<<<<<< HEAD
   // Saatlı Bomba Vəziyyətləri
   const [bombState, setBombState] = useState<'setup' | 'arena'>('setup');
   const [bombConfig, setBombConfig] = useState<BombConfig | null>(null);
@@ -63,6 +67,8 @@ export default function HomePage() {
   const [mlState, setMlState] = useState<'setup' | 'arena'>('setup');
   const [mlConfig, setMlConfig] = useState<MostLikelyConfig | null>(null);
 
+=======
+>>>>>>> 562bcc8f045ad110ee07bfe4c95e3ad6148778a5
   // Səs idarəsi
   const handleToggleMute = () => {
     const nextMute = !isMuted;
@@ -88,6 +94,7 @@ export default function HomePage() {
     } else if (game === 'mafia') {
       setSelectedGame('mafia');
       setMafiaState('setup');
+<<<<<<< HEAD
     } else if (game === 'bomb') {
       setSelectedGame('bomb');
       setBombState('setup');
@@ -97,6 +104,8 @@ export default function HomePage() {
     } else if (game === 'most-likely') {
       setSelectedGame('most-likely');
       setMlState('setup');
+=======
+>>>>>>> 562bcc8f045ad110ee07bfe4c95e3ad6148778a5
     }
   };
 
@@ -105,9 +114,12 @@ export default function HomePage() {
     setSelectedGame(null);
     setImposterState('setup');
     setMafiaState('setup');
+<<<<<<< HEAD
     setBombState('setup');
     setTdState('setup');
     setMlState('setup');
+=======
+>>>>>>> 562bcc8f045ad110ee07bfe4c95e3ad6148778a5
     setActiveTab('lobby');
   };
 
@@ -303,6 +315,7 @@ export default function HomePage() {
             )}
           </>
         )}
+<<<<<<< HEAD
 
         {/* 4. SAATLI BOMBA */}
         {selectedGame === 'bomb' && (
@@ -369,6 +382,8 @@ export default function HomePage() {
             )}
           </>
         )}
+=======
+>>>>>>> 562bcc8f045ad110ee07bfe4c95e3ad6148778a5
       </div>
 
       {/* Naviqasiya Paneli (Masaüstü & Mobil Home Bar) */}

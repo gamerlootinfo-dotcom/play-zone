@@ -5,6 +5,7 @@ import { Crown, Plus, Trash2, Users, Play, ArrowLeft } from 'lucide-react';
 import { MOST_LIKELY_CATEGORIES, MOST_LIKELY_QUESTIONS } from '@/data/mostLikelyData';
 import { sounds, triggerHaptic } from '@/utils/audio';
 import { storage } from '@/utils/storage';
+import GameHowToPlay from '@/components/GameHowToPlay';
 
 export interface MostLikelyConfig {
   players: string[];
@@ -201,6 +202,32 @@ export default function MostLikelySetup({ onStartGame, onBackToLobby }: MostLike
         <Play className="w-5 h-5 fill-current" />
         <span>Oyuna Başla!</span>
       </button>
+
+      {/* Oyunun Tam İzahı */}
+      <GameHowToPlay
+        title="Kim Daha Çox Ehtimalla…? Necə Oynanılır?"
+        subtitle="Bir-birinizi nə qədər yaxşı tanıdığınızı yoxlayan, 400 suallıq çox gülməli qrup oyunu."
+        accent="amber"
+        steps={[
+          {
+            title: 'Sual Ucadan Oxunur',
+            desc: 'Hər turda ekranda bir sual çıxır (məsələn, “Kim daha çox görüşə gecikər?”). Bir nəfər sualı hamının eşidəcəyi şəkildə oxuyur.',
+          },
+          {
+            title: '3-2-1 Deyib Eyni Anda İşarə Edin',
+            desc: '“3-2-1 Geri Say” düyməsinə basın. Siqnal çalanda hamı eyni anda bu suala ən çox uyğun gələn oyunçunu barmağı ilə göstərir.',
+          },
+          {
+            title: 'Xal Yazılır',
+            desc: 'Ən çox işarə edilən oyunçunun adına toxunaraq +1 xal əlavə edin və növbəti suala keçin. İstəsəniz sualı “Sualı Keç” ilə ötürə bilərsiniz.',
+          },
+          {
+            title: 'Yekun Nəticə',
+            desc: 'Seçdiyiniz tur sayı (10, 15, 25 və ya 40) bitdikdə ən çox səs toplamış oyunçu və tam sıralama ekranda göstərilir.',
+          },
+        ]}
+        tip="Əgər 2 oyunçu bərabər səs alsa, qısa müzakirə edib qərar verin və ya öz aranızda kiçik “Daş-Kağız-Qayçı” ilə qalibi müəyyənləşdirin."
+      />
     </div>
   );
 }

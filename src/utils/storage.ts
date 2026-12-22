@@ -119,6 +119,7 @@ export const storage = {
       console.warn('Failed to save imposter settings', e);
     }
   },
+<<<<<<< HEAD
 
   getPartyPlayers(key: string, fallback: string[] = DEFAULT_IMPOSTER_PLAYERS): string[] {
     if (typeof window === 'undefined') return fallback;
@@ -142,4 +143,6 @@ export const storage = {
       console.warn(`Failed to save ${key} players to storage`, e);
     }
   },
+=======
+>>>>>>> 562bcc8f045ad110ee07bfe4c95e3ad6148778a5
 };

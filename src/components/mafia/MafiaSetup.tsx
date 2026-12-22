@@ -7,6 +7,7 @@ import { MAFIA_ROLES } from '@/data/mafiaRoles';
 import { AVATAR_COLORS, AVATAR_EMOJIS } from '@/data/words';
 import { sounds, triggerHaptic } from '@/utils/audio';
 import { storage } from '@/utils/storage';
+import GameHowToPlay from '@/components/GameHowToPlay';
 
 interface MafiaSetupProps {
   onStartGame: (players: MafiaPlayer[]) => void;
@@ -495,6 +496,31 @@ export default function MafiaSetup({ onStartGame, onBackToLobby }: MafiaSetupPro
           </div>
         </div>
       </div>
+      {/* Oyunun Tam İzahı */}
+      <GameHowToPlay
+        title="Klassik Mafia Necə Oynanılır?"
+        subtitle="Şəhər yatır, mafiya oyanır! Müzakirə, blöf və məntiqə əsaslanan klassik partiya oyunu."
+        accent="red"
+        steps={[
+          {
+            title: 'Rolların Paylanması',
+            desc: 'Oyunçular telefonu növbə ilə götürür və kartı basıb saxlayaraq gizli rolunu öyrənir. Mafiyalar komanda yoldaşlarının adlarını da ekranda görürlər.',
+          },
+          {
+            title: 'Gecə Mərhələsi',
+            desc: 'Aparıcı bələdçisinə uyğun olaraq hamı gözlərini yumur. Mafiyalar qurban seçir, Komissar 1 oyunçunu yoxlayır, Həkim 1 nəfəri xilas edir (Manyaq aktivdirsə, öz hədəfini seçir).',
+          },
+          {
+            title: 'Gündüz Müzakirəsi və Səsvermə',
+            desc: 'Səhər açılır, aparıcı gecə nəticəsini elan edir. Sağ qalan oyunçular müzakirə aparır və səsvermə ilə şübhələndikləri şəxsi oyundan çıxarırlar.',
+          },
+          {
+            title: 'Qələbə Şərti',
+            desc: 'Bütün mafiyalar çıxarılsa Dinc Sakinlər, mafiya sayı dinc sakinlərə bərabərləşərsə Mafiya qalib gəlir. Manyaq aktivdirsə, tək sağ qalan olsa o udur.',
+          },
+        ]}
+        tip="Aparıcı telefon ekranındakı “Gecə/Gündüz Bələdçisi” ilə addımları sırayla izləyərək oyunu heç nəyi unutmadan idarə edə bilər."
+      />
     </div>
   );
 }

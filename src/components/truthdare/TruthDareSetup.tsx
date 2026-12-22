@@ -5,6 +5,7 @@ import { Flame, Plus, Trash2, Users, Play, ArrowLeft } from 'lucide-react';
 import { TD_CATEGORIES, TD_ITEMS } from '@/data/truthDareData';
 import { sounds, triggerHaptic } from '@/utils/audio';
 import { storage } from '@/utils/storage';
+import GameHowToPlay from '@/components/GameHowToPlay';
 
 export interface TruthDareConfig {
   players: string[];
@@ -172,6 +173,28 @@ export default function TruthDareSetup({ onStartGame, onBackToLobby }: TruthDare
         <Play className="w-5 h-5 fill-current" />
         <span>Oyuna Başla!</span>
       </button>
+
+      {/* Oyunun Tam İzahı */}
+      <GameHowToPlay
+        title="Doğruluq yoxsa Cəsarət Necə Oynanılır?"
+        subtitle="Dostlar arasında səmimiyyət və gülüş yaradan klassik məclis oyunu. Platformada 200 Doğruluq + 200 Cəsarət olmaqla cəmi 400 kart var."
+        accent="pink"
+        steps={[
+          {
+            title: 'Ruletka Növbəti Oyunçunu Seçir',
+            desc: '“Fırlat!” düyməsinə basılır və ruletka təsadüfi olaraq bir oyunçunun üzərində dayanır.',
+          },
+          {
+            title: 'Doğruluq və ya Cəsarət Seçimi',
+            desc: 'Seçilən oyunçu ekrandan iki variantdan birini seçir: “Doğruluq” (səmimi cavab verməli olduğu sual) və ya “Cəsarət” (yerinə yetirməli olduğu tapşırıq).',
+          },
+          {
+            title: 'Kartı Yerinə Yetir və ya Dəyiş',
+            desc: 'Kartı yerinə yetirdikdən sonra “Hazırdır!” düyməsinə basaraq növbəti tura keçin. Sual uyğun gəlməsə “Dəyiş” düyməsi ilə başqa kart aça bilərsiniz.',
+          },
+        ]}
+        tip="Əvvəlcə “Dostlar” və ya “Gülməli” kateqoriyası ilə başlayıb, mühit qızışdıqda “Çətin / Sərt” bölməsinə keçmək daha əyləncəli olur."
+      />
     </div>
   );
 }
