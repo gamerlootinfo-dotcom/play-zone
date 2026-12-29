@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Play, Users, Eye, Sparkles, Flame, ShieldAlert, Skull, Zap, Bomb, Crown } from 'lucide-react';
+import { Play, Users, Eye, Sparkles, Flame, ShieldAlert, Skull, Zap, Bomb, Crown, MessageSquareOff } from 'lucide-react';
 import { GameType } from '@/types';
 import { sounds, triggerHaptic } from '@/utils/audio';
 
@@ -301,6 +301,47 @@ export default function Lobby({ onSelectGame, onOpenRules }: LobbyProps) {
               </div>
             </div>
           </div>
+
+          {/* 7. SÖZ TAPMA (TABU) */}
+          <div
+            onClick={() => handleGameClick('taboo')}
+            className="group relative cursor-pointer overflow-hidden rounded-2xl bg-gradient-to-b from-game-card to-game-cardHover border-2 border-cyan-500/40 hover:border-cyan-400 p-6 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/20 hover:-translate-y-1"
+          >
+            <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl group-hover:bg-cyan-500/20 transition-all" />
+
+            <div className="flex items-start justify-between mb-4">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-600 via-blue-600 to-indigo-500 p-0.5 shadow-lg shadow-cyan-600/30 group-hover:scale-105 transition-transform">
+                <div className="w-full h-full bg-game-dark rounded-[14px] flex items-center justify-center">
+                  <MessageSquareOff className="w-7 h-7 text-cyan-400 group-hover:rotate-12 transition-transform" />
+                </div>
+              </div>
+
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                Yeni Oyun
+              </span>
+            </div>
+
+            <div className="space-y-2">
+              <h4 className="text-xl font-extrabold text-white group-hover:text-cyan-300 transition-colors flex items-center gap-2">
+                Söz Tapma (Tabu)
+              </h4>
+              <p className="text-xs text-gray-300 leading-relaxed">
+                Qadağan olunan sözləri demədən əsas sözü izah et! Vaxt bitməmiş tap və ya pas keç.
+              </p>
+            </div>
+
+            <div className="mt-6 pt-4 border-t border-game-border/80 flex items-center justify-between text-xs text-gray-400">
+              <div className="flex items-center gap-1.5">
+                <Users className="w-4 h-4 text-cyan-400" />
+                <span>2+ Oyunçu</span>
+              </div>
+              <div className="flex items-center gap-1.5 font-semibold text-cyan-400 group-hover:translate-x-1 transition-transform">
+                <span>Başla</span>
+                <Play className="w-3.5 h-3.5 fill-current" />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -408,6 +449,55 @@ export default function Lobby({ onSelectGame, onOpenRules }: LobbyProps) {
                 </div>
                 <p className="text-xs text-gray-300 pl-7 leading-relaxed">
                   Gündüz səsvermə ilə şübhəli şəxs oyundan çıxarılır. Bütün mafiyalar aradan qaldırılsa <strong>Dinc Sakinlər</strong>, mafiya sayı dinc sakinlərə çatarsa <strong>Mafiya</strong> qalib gəlir!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 3. SÖZ TAPMA (TABU) İZAHI */}
+          <div className="rounded-3xl bg-gradient-to-b from-cyan-950/40 via-game-card to-game-card border border-cyan-500/30 p-5 md:p-6 space-y-4 shadow-xl lg:col-span-2">
+            <div className="flex items-center justify-between border-b border-cyan-500/20 pb-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-xl bg-cyan-600/30 border border-cyan-500/40 flex items-center justify-center">
+                  <MessageSquareOff className="w-4 h-4 text-cyan-400" />
+                </div>
+                <h4 className="font-extrabold text-white text-base">
+                  Söz Tapma (Tabu) Necə Oynanılır?
+                </h4>
+              </div>
+              <span className="text-[11px] font-bold text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded-full border border-cyan-500/20">
+                2+ Oyunçu
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div className="p-3.5 rounded-2xl bg-game-dark/70 border border-cyan-500/20 space-y-1">
+                <div className="flex items-center gap-2 text-xs font-bold text-cyan-300">
+                  <span className="w-5 h-5 rounded-full bg-cyan-600/40 text-cyan-200 flex items-center justify-center text-[10px]">1</span>
+                  <span>Qadağan Sözlərsiz İzah</span>
+                </div>
+                <p className="text-xs text-gray-300 pl-7 leading-relaxed">
+                  Ekranda 1 əsas söz və 5 qadağan olunmuş söz görünür. İzah edən şəxs qadağan sözləri demədən əsas sözü başa salmalıdır.
+                </p>
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-game-dark/70 border border-cyan-500/20 space-y-1">
+                <div className="flex items-center gap-2 text-xs font-bold text-emerald-300">
+                  <span className="w-5 h-5 rounded-full bg-emerald-600/40 text-emerald-200 flex items-center justify-center text-[10px]">2</span>
+                  <span>Davam və Pas</span>
+                </div>
+                <p className="text-xs text-gray-300 pl-7 leading-relaxed">
+                  Söz tapılarsa <strong>Davam</strong> düyməsinə klikləyin. Çətinlik çəksəniz <strong>Pas</strong> düyməsinə basın — bütün sözlər bitdikdən sonra pas edilənlər təkrar gələcək!
+                </p>
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-game-dark/70 border border-cyan-500/20 space-y-1">
+                <div className="flex items-center gap-2 text-xs font-bold text-amber-300">
+                  <span className="w-5 h-5 rounded-full bg-amber-600/40 text-amber-200 flex items-center justify-center text-[10px]">3</span>
+                  <span>Vaxtla Yarış</span>
+                </div>
+                <p className="text-xs text-gray-300 pl-7 leading-relaxed">
+                  Oyun ümumi vaxtdan asılıdır. Vaxt bitməmiş mümkün qədər çox söz tapmağa çalışın!
                 </p>
               </div>
             </div>

@@ -17,6 +17,8 @@ import TruthDareSetup, { TruthDareConfig } from '@/components/truthdare/TruthDar
 import TruthDareArena from '@/components/truthdare/TruthDareArena';
 import MostLikelySetup, { MostLikelyConfig } from '@/components/mostlikely/MostLikelySetup';
 import MostLikelyArena from '@/components/mostlikely/MostLikelyArena';
+import TabooSetup, { TabooConfig } from '@/components/taboo/TabooSetup';
+import TabooArena from '@/components/taboo/TabooArena';
 import RulesModal from '@/components/RulesModal';
 import SettingsModal from '@/components/SettingsModal';
 import { GameType, NavigationTab, Player, ImposterGameState, MafiaPlayer, MafiaGameState } from '@/types';
@@ -64,6 +66,10 @@ export default function HomePage() {
   const [mlState, setMlState] = useState<'setup' | 'arena'>('setup');
   const [mlConfig, setMlConfig] = useState<MostLikelyConfig | null>(null);
 
+  // Söz Tapma (Tabu) Vəziyyətləri
+  const [tabooState, setTabooState] = useState<'setup' | 'arena'>('setup');
+  const [tabooConfig, setTabooConfig] = useState<TabooConfig | null>(null);
+
   // Səs idarəsi
   const handleToggleMute = () => {
     const nextMute = !isMuted;
@@ -103,6 +109,9 @@ export default function HomePage() {
     } else if (game === 'most-likely') {
       setSelectedGame('most-likely');
       setMlState('setup');
+    } else if (game === 'taboo') {
+      setSelectedGame('taboo');
+      setTabooState('setup');
     }
   };
 
@@ -114,6 +123,7 @@ export default function HomePage() {
     setBombState('setup');
     setTdState('setup');
     setMlState('setup');
+    setTabooState('setup');
     setActiveTab('lobby');
   };
 
@@ -372,6 +382,28 @@ export default function HomePage() {
               <MostLikelyArena
                 config={mlConfig}
                 onEditSetup={() => setMlState('setup')}
+                onGoHome={handleGoHome}
+              />
+            )}
+          </>
+        )}
+
+        {/* 7. SÖZ TAPMA (TABU) */}
+        {selectedGame === 'taboo' && (
+          <>
+            {tabooState === 'setup' && (
+              <TabooSetup
+                onStartGame={(cfg) => {
+                  setTabooConfig(cfg);
+                  setTabooState('arena');
+                }}
+                onBackToLobby={handleGoHome}
+              />
+            )}
+            {tabooState === 'arena' && tabooConfig && (
+              <TabooArena
+                config={tabooConfig}
+                onEditSetup={() => setTabooState('setup')}
                 onGoHome={handleGoHome}
               />
             )}
