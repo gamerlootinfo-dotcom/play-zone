@@ -75,12 +75,19 @@ export default function TabooSetup({ onStartGame, onBackToLobby }: TabooSetupPro
       {/* Necə Oynanılır */}
       <GameHowToPlay
         title="Söz Tapma Qaydaları"
-        rules={[
-          'Ekranda 1 əsas söz və 5 qadağan olunmuş söz görünür.',
-          'İzah edən şəxs qadağan olunmuş sözləri demədən əsas sözü başa salmalıdır.',
-          'Söz tapılarsa "Davam" düyməsinə klikləyin və növbəti sözə keçin.',
-          'Çətinlik çəksəniz "Pas" düyməsinə basın — bütün sözlər bitdikdən sonra pas edilən sözlər təkrar gələcək!',
-          'Oyun ümumi vaxtdan asılıdır. Vaxt bitməmiş mümkün qədər çox söz tapın.',
+        steps={[
+          {
+            title: 'Qadağan Sözlərsiz İzah',
+            desc: 'Ekranda 1 əsas söz və 5 qadağan olunmuş söz görünür. Qadağan sözləri demədən əsas sözü başa salın.',
+          },
+          {
+            title: 'Davam və Pas',
+            desc: 'Söz tapılarsa "Davam" düyməsinə klikləyin. Çətinlik çəksəniz "Pas" düyməsinə basın — bütün sözlər bitdikdən sonra pas edilənlər təkrar gələcək!',
+          },
+          {
+            title: 'Ümumi Vaxt',
+            desc: 'Oyun ümumi vaxtdan asılıdır. Vaxt bitməmiş mümkün qədər çox söz tapın.',
+          },
         ]}
       />
 
